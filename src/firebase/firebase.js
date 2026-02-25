@@ -3,14 +3,16 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const fireConfig = {
-  apiKey: "AIzaSyB_EsDNBUoASz1x3c979duex8XD_cYudtA",
-  authDomain: "chat-app-14b88.firebaseapp.com",
-  projectId: "chat-app-14b88",
-  storageBucket: "chat-app-14b88.firebasestorage.app",
-  messagingSenderId: "98685122880",
-  appId: "1:98685122880:web:071bdd08977d370035e2a5",
-  measurementId: "G-T5YGRRKGH5"
+  apiKey: process.env.REACT_APP_FIRE_API_KEY,
+  authDomain: process.env.REACT_APP_FIRE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIRE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIRE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIRE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIRE_APP_ID,
+  measurementId: process.env.REACT_APP_FIRE_MEASUREMENT_ID
 };
+
+console.log(process.env.REACT_APP_FIRE_API_KEY)
 
 const fireApp = initializeApp(fireConfig);
 const fireAuth = getAuth(fireApp);
