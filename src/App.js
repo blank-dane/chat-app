@@ -1,25 +1,30 @@
-import logo from './logo.svg';
+import React from 'react';
+import { fireAuth } from './firebase/firebase';
+
+import Auth from './routes/auth/Auth';
+import Home from './routes/home/Home';
+
+import { useUserData } from './global-data/useUserData';
+
 import './App.css';
+import './components/form-elements/form-elements.css';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+	//const isLoggedIn = true;
+	const isLoggedIn = useUserData((data) => data.isLoggedIn);
+	//const isLoggedIn = fireAuth.currentUser ? true : false;
+
+	return (
+		<div id="container">
+			<div id="inner-container">
+				{isLoggedIn ? (
+					<Home />
+				) : (
+					<Auth />
+				)}
+			</div>
+		</div>
+	);
 }
 
 export default App;

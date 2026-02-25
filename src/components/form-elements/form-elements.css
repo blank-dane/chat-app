@@ -1,0 +1,19 @@
+.input-container:not(:last-child):not(:only-child) {
+    margin-bottom: 1vw;
+}
+
+.input-container label {
+    margin-bottom: .1vw;
+    font-weight: 600;
+    display: block;
+    color: var(--primary);
+}
+
+.input-container input {
+    width: 100%;
+    padding: .4vw;
+    font-size: 1vw;
+    border-radius: 5px;
+    border: 1px solid var(--primary);
+    color: var(--dark-text);
+}

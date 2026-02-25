@@ -1,38 +1,44 @@
-.App {
-  text-align: center;
+:root {
+	--primary: #E0E0E0;
+	--highlight: #56CADA;
+	--dark-text: #142127;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+	color: var(--primary);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.svg-inline--fa path {
+	color: inherit;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+#container {
+    height: 100vh;
+	display: flex;
+	align-items: center;
+    justify-content: center;
+	background: url(./assets/images/bg2.webp) no-repeat;
+	background-size: cover;
 }
 
-.App-link {
-  color: #61dafb;
+#inner-container {
+    border-radius: 10px;
+	background-color: #101218;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+body.auth #inner-container {
+	padding: 1vw;
+}
+
+.button {
+	padding: .4vw 1.2vw;
+	border-radius: 10px;
+	display: block;
+	border: none;
+    cursor: pointer;
+	background-color: var(--highlight);
+	color: var(--primary);
 }
